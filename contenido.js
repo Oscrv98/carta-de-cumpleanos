@@ -9,10 +9,10 @@
 const CONTENIDO = {
 
   // Su nombre (o como la llamas tú)
-  nombreElla: "Mi amor",
+  nombreElla: "Wendy",
 
   // Tu nombre, para la firma
-  tuNombre: "Tu nombre",
+  tuNombre: "Oscar",
 
   // Cuántos años cumple (pon "" si prefieres no mostrarlo)
   edad: "25",
@@ -22,7 +22,7 @@ const CONTENIDO = {
   // y se repite sola. Ella puede pausarla con el botón ♪ de abajo a la derecha.
   // (Spotify no deja reproducir canciones de fondo, por eso es YouTube)
   musicaFondo: {
-    link: "PEGA_AQUI_EL_LINK_DE_YOUTUBE",
+    link: "https://www.youtube.com/watch?v=LakJahiBl2Y",
     titulo: "Bendita esposa mía · Los Príncipes",
   },
 
