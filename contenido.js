@@ -15,7 +15,7 @@ const CONTENIDO = {
   tuNombre: "Oscar",
 
   // Cuántos años cumple (pon "" si prefieres no mostrarlo)
-  edad: "25",
+  edad: "24",
 
   // ---------- MÚSICA DE FONDO ----------
   // Pega el link de YouTube de la canción. Empieza a sonar al abrir el sobre
