@@ -113,7 +113,23 @@
   const idMusica = idYouTube(M.link || "");
   const btnMusica = $("#btn-musica");
   let reproductor = null, listo = false, quiereSonar = false, sonando = false;
+  // El sobre espera a que el reproductor esté listo: así su toque puede arrancar el sonido
+  let sobreListo = !idMusica;
+  function habilitarSobre() {
+    if (sobreListo) return;
+    sobreListo = true;
+    document.body.classList.remove("cargando");
+    $(".pista-abrir").textContent = "toca el sobre para abrirlo";
+  }
+  if (idMusica) {
+    document.body.classList.add("cargando");
+    $(".pista-abrir").textContent = "preparando tu carta…";
+    setTimeout(habilitarSobre, 8000);
+  }
+  // Respaldo: si el móvil no dejó sonar, arranca con el siguiente toque en la página
+  function reintentar() { if (!sonando && quiereSonar && listo) reproductor.playVideo(); }
   function marcarMusica(on) {
+    if (on) { document.removeEventListener("click", reintentar); document.removeEventListener("touchend", reintentar); }
     sonando = on;
     btnMusica.classList.toggle("sonando", on);
     btnMusica.classList.remove("atencion");
@@ -131,7 +147,7 @@
         host: "https://www.youtube-nocookie.com",
         playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: idMusica, rel: 0 },
         events: {
-          onReady: () => { listo = true; if (quiereSonar) sonar(); },
+          onReady: () => { listo = true; habilitarSobre(); if (quiereSonar) sonar(); },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.PLAYING) {
               marcarMusica(true);
@@ -156,6 +172,8 @@
     if (!idMusica) return;
     btnMusica.hidden = false;
     sonar();
+    document.addEventListener("click", reintentar);
+    document.addEventListener("touchend", reintentar, { passive: true });
     setTimeout(() => btnMusica.classList.add("compacto"), 6000);
     // Si el navegador bloquea el sonido automático, el botón invita a tocarlo
     setTimeout(() => { if (!sonando) btnMusica.classList.add("atencion"); }, 3000);
@@ -308,7 +326,7 @@
   const sobre = $("#sobre");
   let abierto = false;
   sobre.addEventListener("click", () => {
-    if (abierto) return;
+    if (abierto || !sobreListo) return;
     abierto = true;
     sobre.classList.add("abierto");
     empezarMusica();
