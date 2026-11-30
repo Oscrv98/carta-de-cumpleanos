@@ -3,6 +3,7 @@
    Cambia los textos entre comillas "..." por los tuyos.
    - No borres las comas ni las comillas.
    - Si un texto lleva comillas dentro, usa ‘ ’ o « » en vez de " ".
+   - Si quieres quitar una sección entera, deja su lista vacía: []
    ========================================================== */
 
 const CONTENIDO = {
@@ -16,59 +17,76 @@ const CONTENIDO = {
   // Cuántos años cumple (pon "" si prefieres no mostrarlo)
   edad: "25",
 
-  // Texto pequeño que aparece en el sobre antes de abrirlo
-  textoSobre: "Para ti, con todo mi amor",
+  // Texto que aparece debajo del sobre antes de abrirlo
+  textoSobre: "Un pequeño recorrido hecho para ti",
 
-  // ---------- LA CARTA ----------
-  // Cada línea entre comillas es un párrafo.
-  saludo: "Feliz cumpleaños, mi vida",
+  // ---------- PARADA 1: LA CARTA ----------
+  saludo: "Feliz cumpleaños, artista",
   cartaPrincipal: [
-    "Hoy es un día especial, porque hace unos años llegó al mundo la persona que más feliz me hace.",
-    "Quería regalarte algo que pudieras abrir una y otra vez, así que te escribí esta carta llena de nuestras fotos, nuestras canciones y todo lo que a veces no sé decirte en voz alta.",
-    "Gracias por cada risa, cada abrazo y cada día a tu lado. Ojalá este año te dé todo lo que mereces, que es muchísimo.",
+    "Hoy es tu día, y quise hacerte algo distinto: un pequeño recorrido por todo lo que te hace ser tú.",
+    "Me encanta verte dibujar, cómo te concentras, cómo de una línea sacas un mundo entero. Tienes un talento enorme y quiero que nunca dejes de crear.",
+    "Sigue bajando, que al final del camino te espera una sorpresa ✏️",
   ],
 
-  // ---------- FOTOS ----------
-  // Sube tus fotos a la carpeta "fotos" y escribe aquí su nombre exacto.
-  // "pie" es el texto que sale debajo de la foto (puede quedar vacío "").
+  // ---------- PARADA 2: TU GALERÍA ----------
+  // Sus dibujos. Súbelos a la carpeta "fotos" y escribe aquí el nombre exacto.
+  tituloGaleria: "Tu galería",
+  textoGaleria: "Algunas de mis obras favoritas de la artista",
+  galeria: [
+    { archivo: "fotos/arte1.jpg", pie: "Título del dibujo" },
+    { archivo: "fotos/arte2.jpg", pie: "Otro dibujo" },
+    { archivo: "fotos/arte3.jpg", pie: "Mi favorito" },
+    { archivo: "fotos/arte4.jpg", pie: "Este me encanta" },
+  ],
+
+  // ---------- PARADA 3: NOSOTROS ----------
+  // Unas pocas fotos juntos (con 2–4 basta).
+  tituloFotos: "Y un poquito de nosotros",
   fotos: [
-    { archivo: "fotos/ejemplo1.jpg", pie: "Nuestra primera cita" },
-    { archivo: "fotos/ejemplo2.jpg", pie: "Aquel viaje" },
-    { archivo: "fotos/ejemplo3.jpg", pie: "Tu sonrisa favorita" },
-    { archivo: "fotos/ejemplo4.jpg", pie: "Domingo cualquiera" },
-    { archivo: "fotos/ejemplo5.jpg", pie: "Nosotros" },
-    { archivo: "fotos/ejemplo6.jpg", pie: "Siempre juntos" },
+    { archivo: "fotos/ejemplo1.jpg", pie: "Pie de foto" },
+    { archivo: "fotos/ejemplo2.jpg", pie: "Pie de foto" },
+    { archivo: "fotos/ejemplo3.jpg", pie: "Pie de foto" },
   ],
 
-  // ---------- CANCIONES ----------
-  // Pega el link de "Compartir" de Spotify o YouTube.
-  // Sirven links de canción, álbum o playlist de Spotify, y de vídeos de YouTube.
+  // ---------- PARADA 4: TU BANDA SONORA ----------
+  // Canciones que le gustan a ella. Pega el link de "Compartir" de Spotify o YouTube.
+  tituloCanciones: "Tu banda sonora",
+  textoCanciones: "Para ponerte de fondo mientras dibujas",
   canciones: [
     {
-      titulo: "Nuestra canción",
+      titulo: "Canción 1",
       link: "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
-      dedicatoria: "La que sonaba la primera vez que bailamos.",
+      dedicatoria: "Porque siempre la cantas.",
     },
     {
-      titulo: "La que me recuerda a ti",
+      titulo: "Canción 2",
       link: "https://www.youtube.com/watch?v=450p7goxZqg",
-      dedicatoria: "Cada vez que la escucho pienso en ti.",
+      dedicatoria: "Para tus tardes de dibujo.",
     },
   ],
 
-  // ---------- RAZONES POR LAS QUE TE QUIERO ----------
-  // Ella toca cada tarjeta para descubrir la razón.
-  // Si no quieres esta sección, déjalo así:  razones: [],
-  razones: [
-    "Tu risa",
-    "Cómo me miras",
-    "Tu forma de cuidarme",
-    "Que siempre me entiendes",
-    "Tus abrazos",
-    "Que eres tú",
+  // ---------- PARADA 5: PISTAS DEL REGALO ----------
+  // Ella voltea cada pista; al descubrirlas todas se desbloquea el regalo.
+  pistas: [
+    "Tiene pantalla, pero no es para ver series… bueno, también 😏",
+    "Viene con su propio lápiz",
+    "Es para que tus ideas no quepan solo en papel",
   ],
 
-  // ---------- FINAL ----------
-  mensajeFinal: "Te quiero hoy, mañana y todos los cumpleaños que vengan.",
+  regalo: {
+    titulo: "¡Tu nueva tablet para dibujar!",
+    texto: "Una Lenovo con lápiz para que lleves tu arte a todas partes. Ya tienes el lienzo: ahora a llenarlo.",
+  },
+
+  // ---------- FINAL: CUPÓN (rasca y gana) ----------
+  cupon: {
+    encabezado: "Cupón regalo",
+    valido: "Válido por",
+    valor: "1 anualidad de Ibis",
+    detalle: "Para que dibujes sin límites todo el año",
+  },
+
+  // ---------- CIERRE ----------
+  mensajeFinal: "Que este año esté lleno de colores, ideas y dibujos increíbles. Te quiero.",
   despedida: "Con todo mi amor,",
 };

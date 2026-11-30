@@ -15,7 +15,7 @@
 <body class="cerrado">
   <div id="corazones-fondo" aria-hidden="true"></div>
 
-  <!-- 1. SOBRE -->
+  <!-- SOBRE -->
   <section id="portada">
     <button id="sobre" aria-label="Abrir la carta">
       <div class="sobre-cuerpo">
@@ -29,38 +29,87 @@
       </div>
     </button>
     <p class="texto-sobre" data-c="textoSobre"></p>
-    <p class="pista">toca el sobre para abrirlo</p>
+    <p class="pista-abrir">toca el sobre para abrirlo</p>
   </section>
 
   <main id="carta">
-    <!-- 2. CARTA -->
-    <section id="intro" class="hoja revelar">
-      <p class="edad" id="edad"></p>
-      <h1 class="manuscrita" data-c="saludo"></h1>
-      <div id="parrafos"></div>
-      <div class="adorno" aria-hidden="true">❦</div>
+    <!-- PARADA 1 -->
+    <section id="intro" class="parada">
+      <p class="etiqueta revelar">Parada 1</p>
+      <div class="hoja revelar">
+        <p class="edad" id="edad"></p>
+        <h1 class="manuscrita" data-c="saludo"></h1>
+        <div id="parrafos"></div>
+        <div class="adorno" aria-hidden="true">✎</div>
+      </div>
     </section>
 
-    <!-- 3. FOTOS -->
-    <section id="seccion-fotos">
-      <h2 class="manuscrita revelar">Nuestros momentos</h2>
+    <!-- PARADA 2 -->
+    <section id="seccion-galeria" class="parada">
+      <p class="etiqueta revelar">Parada 2</p>
+      <h2 class="manuscrita revelar" data-c="tituloGaleria"></h2>
+      <p class="sub revelar" data-c="textoGaleria"></p>
+      <div id="galeria"></div>
+    </section>
+
+    <!-- PARADA 3 -->
+    <section id="seccion-fotos" class="parada">
+      <p class="etiqueta revelar">Parada 3</p>
+      <h2 class="manuscrita revelar" data-c="tituloFotos"></h2>
       <div id="collage"></div>
     </section>
 
-    <!-- 4. CANCIONES -->
-    <section id="seccion-canciones">
-      <h2 class="manuscrita revelar">Nuestras canciones</h2>
+    <!-- PARADA 4 -->
+    <section id="seccion-canciones" class="parada">
+      <p class="etiqueta revelar">Parada 4</p>
+      <h2 class="manuscrita revelar" data-c="tituloCanciones"></h2>
+      <p class="sub revelar" data-c="textoCanciones"></p>
       <div id="canciones"></div>
     </section>
 
-    <!-- 5. RAZONES -->
-    <section id="seccion-razones">
-      <h2 class="manuscrita revelar">Razones por las que te quiero</h2>
-      <p class="sub revelar">toca cada tarjeta</p>
-      <div id="razones"></div>
+    <!-- PARADA 5 -->
+    <section id="seccion-regalo" class="parada">
+      <p class="etiqueta revelar">Parada 5</p>
+      <h2 class="manuscrita revelar">¿Adivinas tu regalo?</h2>
+      <p class="sub revelar" id="sub-pistas">voltea las pistas para desbloquearlo</p>
+      <div id="pistas"></div>
+      <div id="regalo" class="bloqueado">
+        <div class="candado" aria-hidden="true">🔒</div>
+        <svg class="tablet" viewBox="0 0 320 230" aria-hidden="true">
+          <rect x="10" y="10" width="280" height="200" rx="18" class="tablet-borde"/>
+          <rect x="24" y="24" width="252" height="172" rx="6" class="tablet-pantalla"/>
+          <circle cx="150" cy="203" r="2.5" class="tablet-cam"/>
+          <path class="trazo t1" d="M60 150 C 80 90, 120 70, 140 110 S 190 170, 210 100 S 250 60, 255 80"/>
+          <path class="trazo t2" d="M150 95 c -12 -22 -42 -8 -26 16 l 26 26 l 26 -26 c 16 -24 -14 -38 -26 -16 z"/>
+          <path class="trazo t3" d="M50 70 l 8 0 m -4 -4 l 0 8 M 235 150 l 10 0 m -5 -5 l 0 10"/>
+          <g class="lapiz">
+            <rect x="0" y="-5" width="110" height="10" rx="5" class="lapiz-cuerpo"/>
+            <path d="M110 -5 L 128 0 L 110 5 z" class="lapiz-punta"/>
+          </g>
+        </svg>
+        <h3 class="manuscrita" id="regalo-titulo"></h3>
+        <p id="regalo-texto"></p>
+      </div>
     </section>
 
-    <!-- 6. FINAL -->
+    <!-- FINAL: CUPÓN -->
+    <section id="seccion-cupon" class="parada">
+      <p class="etiqueta revelar">La última parada</p>
+      <h2 class="manuscrita revelar">Y un regalo más…</h2>
+      <p class="sub revelar">rasca el cupón con el dedo (o con tu lápiz nuevo)</p>
+      <div class="cupon-envoltura revelar">
+        <div id="cupon">
+          <p class="cupon-enc" id="cupon-enc"></p>
+          <p class="cupon-valido" id="cupon-valido"></p>
+          <p class="cupon-valor manuscrita" id="cupon-valor"></p>
+          <p class="cupon-detalle" id="cupon-detalle"></p>
+          <p class="cupon-para">Para: <span data-c="nombreElla"></span> · De: <span data-c="tuNombre"></span></p>
+        </div>
+        <canvas id="rasca" aria-hidden="true"></canvas>
+      </div>
+      <button id="btn-revelar" type="button">¿No puedes rascar? Toca aquí</button>
+    </section>
+
     <section id="final" class="hoja revelar">
       <p class="mensaje-final" data-c="mensajeFinal"></p>
       <p class="despedida" data-c="despedida"></p>

@@ -11,6 +11,7 @@
     return el;
   };
   const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lista = (x) => (Array.isArray(x) ? x.filter(Boolean) : []);
 
   /* ---------- Textos simples ---------- */
   document.querySelectorAll("[data-c]").forEach((el) => {
@@ -19,47 +20,24 @@
   });
   if (C.nombreElla) document.title = "Feliz cumpleaños, " + C.nombreElla;
   if (C.edad) $("#edad").textContent = C.edad;
+  lista(C.cartaPrincipal).forEach((t) => $("#parrafos").appendChild(crear("p", null, t)));
 
-  const parrafos = $("#parrafos");
-  (C.cartaPrincipal || []).forEach((t) => parrafos.appendChild(crear("p", null, t)));
-
-  /* ---------- Collage ---------- */
-  const fotos = (C.fotos || []).filter((f) => f && f.archivo);
-  const collage = $("#collage");
-  if (!fotos.length) $("#seccion-fotos").hidden = true;
-  fotos.forEach((f, i) => {
-    const b = crear("button", "polaroid revelar");
-    b.type = "button";
-    b.style.setProperty("--giro", ((i % 2 ? 1 : -1) * (1.5 + (i * 7) % 4)) + "deg");
-    b.setAttribute("aria-label", "Ver foto" + (f.pie ? ": " + f.pie : ""));
-    const img = crear("img");
-    img.src = f.archivo;
-    img.alt = f.pie || "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.onload = () => { if (img.naturalHeight > img.naturalWidth * 1.15) b.classList.add("alta"); };
-    img.onerror = () => {
-      const ph = crear("div", "foto-error", "foto no encontrada");
-      ph.style.aspectRatio = "1";
-      img.replaceWith(ph);
-    };
-    b.append(img, crear("span", null, f.pie || ""));
-    b.addEventListener("click", () => abrirVisor(i));
-    collage.appendChild(b);
-  });
-
-  /* ---------- Visor de fotos ---------- */
+  /* ---------- Visor de fotos (sirve para galería y fotos) ---------- */
   const visor = $("#visor");
   const vImg = $("img", visor);
   const vPie = $("figcaption", visor);
-  let actual = 0;
+  let grupo = [], actual = 0;
   function mostrar(i) {
-    actual = (i + fotos.length) % fotos.length;
-    vImg.src = fotos[actual].archivo;
-    vImg.alt = fotos[actual].pie || "";
-    vPie.textContent = fotos[actual].pie || "";
+    actual = (i + grupo.length) % grupo.length;
+    vImg.src = grupo[actual].archivo;
+    vImg.alt = grupo[actual].pie || "";
+    vPie.textContent = grupo[actual].pie || "";
   }
-  function abrirVisor(i) { mostrar(i); visor.hidden = false; document.body.style.overflow = "hidden"; }
+  function abrirVisor(items, i) {
+    grupo = items; mostrar(i);
+    visor.hidden = false; document.body.style.overflow = "hidden";
+    visor.classList.toggle("unica", items.length < 2);
+  }
   function cerrarVisor() { visor.hidden = true; document.body.style.overflow = ""; }
   $(".visor-cerrar", visor).onclick = cerrarVisor;
   $(".ant", visor).onclick = (e) => { e.stopPropagation(); mostrar(actual - 1); };
@@ -76,18 +54,47 @@
   visor.addEventListener("touchend", (e) => {
     if (toqueX == null) return;
     const dx = e.changedTouches[0].clientX - toqueX;
-    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && grupo.length > 1) mostrar(actual + (dx < 0 ? 1 : -1));
     toqueX = null;
   });
 
-  /* ---------- Canciones ---------- */
+  function pintarImagenes(items, contenedor, clase, conGiro) {
+    items.forEach((f, i) => {
+      const b = crear("button", clase + " revelar");
+      b.type = "button";
+      if (conGiro) b.style.setProperty("--giro", ((i % 2 ? 1 : -1) * (1.5 + (i * 7) % 4)) + "deg");
+      b.setAttribute("aria-label", "Ver imagen" + (f.pie ? ": " + f.pie : ""));
+      const img = crear("img");
+      img.src = f.archivo; img.alt = f.pie || ""; img.loading = "lazy"; img.decoding = "async";
+      img.onerror = () => {
+        const ph = crear("div", "foto-error", "imagen no encontrada");
+        img.replaceWith(ph);
+      };
+      const marco = crear("div", "marco-int");
+      marco.appendChild(img);
+      b.append(marco, crear("span", null, f.pie || ""));
+      b.addEventListener("click", () => abrirVisor(items, i));
+      contenedor.appendChild(b);
+    });
+  }
+
+  /* ---------- Parada 2: galería ---------- */
+  const galeria = lista(C.galeria).filter((f) => f.archivo);
+  if (galeria.length) pintarImagenes(galeria, $("#galeria"), "cuadro", false);
+  else $("#seccion-galeria").hidden = true;
+
+  /* ---------- Parada 3: fotos juntos ---------- */
+  const fotos = lista(C.fotos).filter((f) => f.archivo);
+  if (fotos.length) pintarImagenes(fotos, $("#collage"), "polaroid", true);
+  else $("#seccion-fotos").hidden = true;
+
+  /* ---------- Parada 4: canciones ---------- */
   function embed(link) {
     try {
       const u = new URL(link);
       const host = u.hostname.replace(/^www\.|^m\./, "");
       if (host === "open.spotify.com") {
-        const partes = u.pathname.split("/").filter((p) => p && !p.startsWith("intl-"));
-        const [tipo, id] = partes;
+        const [tipo, id] = u.pathname.split("/").filter((p) => p && !p.startsWith("intl-"));
         if (tipo && id) {
           const alto = tipo === "track" || tipo === "episode" ? 152 : 352;
           return { src: `https://open.spotify.com/embed/${tipo}/${id}?utm_source=generator`, alto, clase: "sp" };
@@ -102,7 +109,7 @@
     } catch (e) { /* link no válido */ }
     return null;
   }
-  const canciones = (C.canciones || []).filter((c) => c && c.link);
+  const canciones = lista(C.canciones).filter((c) => c.link);
   if (!canciones.length) $("#seccion-canciones").hidden = true;
   canciones.forEach((c) => {
     const tarjeta = crear("article", "cancion revelar");
@@ -126,24 +133,108 @@
     $("#canciones").appendChild(tarjeta);
   });
 
-  /* ---------- Razones ---------- */
-  const razones = (C.razones || []).filter(Boolean);
-  if (!razones.length) $("#seccion-razones").hidden = true;
-  razones.forEach((r, i) => {
-    const b = crear("button", "razon revelar");
+  /* ---------- Parada 5: pistas y regalo ---------- */
+  const regalo = $("#regalo");
+  const R = C.regalo || {};
+  $("#regalo-titulo").textContent = R.titulo || "";
+  $("#regalo-texto").textContent = R.texto || "";
+  regalo.querySelectorAll(".trazo").forEach((p) => p.setAttribute("pathLength", "1"));
+  let desbloqueado = false;
+  function desbloquear() {
+    if (desbloqueado) return;
+    desbloqueado = true;
+    $("#sub-pistas").textContent = "¡lo descubriste!";
+    regalo.classList.remove("bloqueado");
+    regalo.classList.add("abierto");
+    setTimeout(() => { regalo.scrollIntoView({ behavior: reducirMovimiento ? "auto" : "smooth", block: "center" }); }, 350);
+    setTimeout(() => lluvia(30, ["🎨", "✏️", "✨", "🖌️", "💖"]), 900);
+  }
+  const pistas = lista(C.pistas);
+  const girar = new Set();
+  pistas.forEach((r, i) => {
+    const b = crear("button", "pista revelar");
     b.type = "button";
-    b.setAttribute("aria-label", "Razón " + (i + 1));
-    const int = crear("div", "razon-int");
-    const frente = crear("div", "razon-cara frente");
-    frente.innerHTML = "<div>♥<small>razón " + (i + 1) + "</small></div>";
-    int.append(frente, crear("div", "razon-cara atras", r));
+    b.setAttribute("aria-label", "Pista " + (i + 1));
+    const int = crear("div", "pista-int");
+    const frente = crear("div", "pista-cara frente");
+    frente.innerHTML = "<div><b>?</b><small>pista " + (i + 1) + "</small></div>";
+    int.append(frente, crear("div", "pista-cara atras", r));
     b.appendChild(int);
     b.addEventListener("click", () => {
-      b.classList.toggle("girada");
-      if (b.classList.contains("girada")) b.setAttribute("aria-label", r);
+      b.classList.add("girada");
+      b.setAttribute("aria-label", r);
+      girar.add(i);
+      if (girar.size === pistas.length) setTimeout(desbloquear, 900);
     });
-    $("#razones").appendChild(b);
+    $("#pistas").appendChild(b);
   });
+  if (!pistas.length) { $("#sub-pistas").hidden = true; regalo.classList.add("auto"); }
+  if (!R.titulo && !R.texto) $("#seccion-regalo").hidden = true;
+
+  /* ---------- Cupón rasca y gana ---------- */
+  const K = C.cupon || {};
+  $("#cupon-enc").textContent = K.encabezado || "";
+  $("#cupon-valido").textContent = K.valido || "";
+  $("#cupon-valor").textContent = K.valor || "";
+  $("#cupon-detalle").textContent = K.detalle || "";
+  const lienzo = $("#rasca");
+  const ctx = lienzo.getContext("2d");
+  const envoltura = $(".cupon-envoltura");
+  let rascado = false, trazos = 0, ultimo = null;
+  function prepararRasca() {
+    if (rascado) return;
+    const r = envoltura.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    lienzo.width = r.width * dpr; lienzo.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, "#d9c3c6"); g.addColorStop(.5, "#f3e6e7"); g.addColorStop(1, "#cfb2b6");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.fillStyle = "rgba(140,47,68,.10)";
+    for (let i = 0; i < 160; i++) ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 2, 2);
+    ctx.fillStyle = "#8c2f44"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "700 30px 'Dancing Script', cursive";
+    ctx.fillText("Rasca aquí ✏️", r.width / 2, r.height / 2 - 8);
+    ctx.font = "italic 15px 'Cormorant Garamond', serif";
+    ctx.fillText("hay algo escondido para ti", r.width / 2, r.height / 2 + 24);
+  }
+  function pos(e) {
+    const r = lienzo.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function rascar(p) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 42; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo((ultimo || p).x, (ultimo || p).y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    ultimo = p;
+    if (++trazos % 12 === 0) comprobar();
+  }
+  function comprobar() {
+    const d = ctx.getImageData(0, 0, lienzo.width, lienzo.height).data;
+    let claros = 0, total = 0;
+    for (let i = 3; i < d.length; i += 4 * 16) { total++; if (d[i] === 0) claros++; }
+    if (claros / total > 0.5) revelarCupon();
+  }
+  function revelarCupon() {
+    if (rascado) return;
+    rascado = true;
+    lienzo.classList.add("fuera");
+    envoltura.classList.add("revelado");
+    $("#btn-revelar").hidden = true;
+    lluvia(45, ["🎉", "✨", "🎨", "💖", "✏️"]);
+  }
+  lienzo.addEventListener("pointerdown", (e) => { if (rascado) return; lienzo.setPointerCapture(e.pointerId); ultimo = null; rascar(pos(e)); });
+  lienzo.addEventListener("pointermove", (e) => { if (!rascado && lienzo.hasPointerCapture(e.pointerId)) rascar(pos(e)); });
+  lienzo.addEventListener("pointerup", () => { ultimo = null; if (!rascado) comprobar(); });
+  $("#btn-revelar").addEventListener("click", revelarCupon);
+  if (!K.valor) $("#seccion-cupon").hidden = true;
+  let tRes;
+  window.addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(prepararRasca, 200); });
 
   /* ---------- Aparición al hacer scroll ---------- */
   const obs = "IntersectionObserver" in window
@@ -152,12 +243,15 @@
       }), { threshold: 0.15 })
     : null;
   document.querySelectorAll(".revelar").forEach((el) => obs ? obs.observe(el) : el.classList.add("visible"));
+  if (!pistas.length && obs) {
+    new IntersectionObserver((ents, o) => { if (ents[0].isIntersecting) { desbloquear(); o.disconnect(); } }, { threshold: .4 }).observe(regalo);
+  }
 
-  /* ---------- Corazones ---------- */
+  /* ---------- Corazones y lluvia ---------- */
   const fondo = $("#corazones-fondo");
   function corazonFondo() {
     if (document.hidden) return;
-    const h = crear("span", "corazon-flota", Math.random() < .5 ? "♥" : "♡");
+    const h = crear("span", "corazon-flota", ["♥", "♡", "✎", "✦"][Math.floor(Math.random() * 4)]);
     h.style.left = Math.random() * 100 + "vw";
     h.style.fontSize = 12 + Math.random() * 18 + "px";
     h.style.animationDuration = 9 + Math.random() * 8 + "s";
@@ -166,9 +260,9 @@
   }
   if (!reducirMovimiento) setInterval(corazonFondo, 1400);
 
-  function lluvia(n) {
+  function lluvia(n, simbolos) {
     if (reducirMovimiento) n = Math.min(n, 8);
-    const simbolos = ["❤️", "💕", "💖", "🌸", "✨", "💗"];
+    simbolos = simbolos || ["❤️", "💕", "💖", "🌸", "✨", "💗"];
     for (let i = 0; i < n; i++) {
       setTimeout(() => {
         const s = crear("span", "lluvia", simbolos[i % simbolos.length]);
@@ -194,6 +288,8 @@
       document.body.classList.remove("cerrado");
       window.scrollTo(0, 0);
       lluvia(30);
+      const listo = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      listo.then(prepararRasca);
     }, reducirMovimiento ? 100 : 1700);
   });
 })();
