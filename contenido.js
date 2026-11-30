@@ -24,6 +24,7 @@ const CONTENIDO = {
   musicaFondo: {
     link: "https://www.youtube.com/watch?v=LakJahiBl2Y",
     titulo: "Bendita esposa mía · Los Príncipes",
+    inicio: 4,   // segundo en el que empieza (para saltar la intro)
   },
 
   // Texto que aparece debajo del sobre antes de abrirlo
