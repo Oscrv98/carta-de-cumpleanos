@@ -99,8 +99,17 @@
     } catch (e) { /* link no válido */ }
     return null;
   }
+  // Segundo de inicio: sale del link (?t=4 o ?t=1m4s) o de musicaFondo.inicio
+  function segundoInicio(link) {
+    try {
+      const t = new URL(link).searchParams.get("t") || new URL(link).searchParams.get("start");
+      if (!t) return 0;
+      const m = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+      return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+    } catch (e) { return 0; }
+  }
   const M = C.musicaFondo || {};
-  const inicio = Math.max(0, Number(M.inicio) || 0);
+  const inicio = Math.max(0, Number(M.inicio) || segundoInicio(M.link || "") || 0);
   const idMusica = idYouTube(M.link || "");
   const btnMusica = $("#btn-musica");
   let reproductor = null, listo = false, quiereSonar = false, sonando = false;
@@ -120,11 +129,15 @@
       reproductor = new YT.Player("musica-yt-player", {
         width: 200, height: 200, videoId: idMusica,
         host: "https://www.youtube-nocookie.com",
-        playerVars: { playsinline: 1, controls: 0, rel: 0, start: inicio },
+        playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: idMusica, rel: 0 },
         events: {
           onReady: () => { listo = true; if (quiereSonar) sonar(); },
           onStateChange: (e) => {
-            if (e.data === YT.PlayerState.PLAYING) marcarMusica(true);
+            if (e.data === YT.PlayerState.PLAYING) {
+              marcarMusica(true);
+              // Saltar la intro: si va antes del segundo de inicio, adelantarla
+              try { if (inicio && reproductor.getCurrentTime() < inicio - 0.5) reproductor.seekTo(inicio, true); } catch (err) { /* sin salto */ }
+            }
             else if (e.data === YT.PlayerState.PAUSED) marcarMusica(false);
             else if (e.data === YT.PlayerState.ENDED) { reproductor.seekTo(inicio, true); reproductor.playVideo(); }
           },

@@ -19,12 +19,12 @@ const CONTENIDO = {
 
   // ---------- MÚSICA DE FONDO ----------
   // Pega el link de YouTube de la canción. Empieza a sonar al abrir el sobre
+  // (si el link lleva ?t=4, empieza en ese segundo)
   // y se repite sola. Ella puede pausarla con el botón ♪ de abajo a la derecha.
   // (Spotify no deja reproducir canciones de fondo, por eso es YouTube)
   musicaFondo: {
-    link: "https://www.youtube.com/watch?v=LakJahiBl2Y",
+    link: "https://youtu.be/LakJahiBl2Y?t=4",
     titulo: "Bendita esposa mía · Los Príncipes",
-    inicio: 4,   // segundo en el que empieza (para saltar la intro)
   },
 
   // Texto que aparece debajo del sobre antes de abrirlo
