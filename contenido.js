@@ -27,25 +27,25 @@ const CONTENIDO = {
   },
 
   // Texto que aparece debajo del sobre antes de abrirlo
-  textoSobre: "Un pequeño recorrido hecho para ti",
+  textoSobre: "Un pequeño recorrido hecho para ti mi amor",
 
   // ---------- PARADA 1: LA CARTA ----------
-  saludo: "Feliz cumpleaños, artista",
+  saludo: "Feliz cumpleaños, Mi gran Artista",
   cartaPrincipal: [
     "Hoy es tu día, y quise hacerte algo distinto: un pequeño recorrido por todo lo que te hace ser tú.",
-    "Me encanta verte dibujar, cómo te concentras, cómo de una línea sacas un mundo entero. Tienes un talento enorme y quiero que nunca dejes de crear.",
-    "Sigue bajando, que al final del camino te espera una sorpresa ✏️",
+    "Me encanta verte, eres tan creativa, tan linda, amo cómo de una línea sacas un mundo entero. Tienes un talento enorme y quiero que nunca dejes de crear.",
+    "Sigue bajando, que al final del camino te espera una sorpresa",
   ],
 
   // ---------- PARADA 2: TU GALERÍA ----------
   // Sus dibujos. Súbelos a la carpeta "fotos" y escribe aquí el nombre exacto.
   tituloGaleria: "Tu galería",
-  textoGaleria: "Algunas de mis obras favoritas de la artista",
+  textoGaleria: "Algunas de mis obras favoritas",
   galeria: [
     { archivo: "fotos/dibujo-1.jpg", pie: "Nani y Emi" },
-    { archivo: "fotos/dibujo-2.jpg", pie: "Navidad gatuna" },
-    { archivo: "fotos/dibujo-3.jpg", pie: "Sorpresa de Halloween" },
-    { archivo: "fotos/dibujo-4.jpg", pie: "El Ing. Oscar 🦝" },
+    { archivo: "fotos/dibujo-2.jpg", pie: "Gato Teo Navideño" },
+    { archivo: "fotos/dibujo-3.jpg", pie: "Mapache Halloween" },
+    { archivo: "fotos/dibujo-4.jpg", pie: "El Ing. Oscar" },
   ],
 
   // ---------- PARADA 3: NOSOTROS ----------
@@ -69,7 +69,7 @@ const CONTENIDO = {
   // Lo que aparece al voltear todas las pistas (sin revelar el regalo)
   regalo: {
     titulo: "¿Ya lo adivinaste?",
-    texto: "Tu regalo te está esperando. Puedes ir a abrirlo… pero antes, una última sorpresa 👇",
+    texto: "Tu regalo te está esperando. Puedes ir a abrirlo… pero antes, una última sorpresa",
   },
 
   // ---------- ÚLTIMA PARADA: CUPÓN (rasca y gana) ----------
@@ -81,6 +81,6 @@ const CONTENIDO = {
   },
 
   // ---------- CIERRE ----------
-  mensajeFinal: "Que este año esté lleno de colores, ideas y dibujos increíbles. Ahora sí: ve a abrir tu regalo. Te quiero.",
+  mensajeFinal: "Que este año esté lleno de colores, ideas y dibujos increíbles. Ahora sí: ve a abrir tu regalo. Te Amo.",
   despedida: "Con todo mi amor,",
 };
