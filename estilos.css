@@ -345,3 +345,7 @@ main { padding-bottom: 110px; }
   color: var(--tinta-suave); font-size: .9rem; text-decoration: underline;
 }
 #visor.unica .visor-nav { display: none; }
+
+@media (max-width: 599px) {
+  #collage .polaroid:last-child:nth-child(odd), #galeria .cuadro:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
+}

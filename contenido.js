@@ -52,9 +52,9 @@ const CONTENIDO = {
   // Unas pocas fotos juntos (con 2–4 basta).
   tituloFotos: "Y un poquito de nosotros",
   fotos: [
-    { archivo: "fotos/ejemplo1.jpg", pie: "Pie de foto" },
-    { archivo: "fotos/ejemplo2.jpg", pie: "Pie de foto" },
-    { archivo: "fotos/ejemplo3.jpg", pie: "Pie de foto" },
+    { archivo: "fotos/juntos-1.jpg", pie: "" },
+    { archivo: "fotos/juntos-2.jpg", pie: "" },
+    { archivo: "fotos/juntos-3.jpg", pie: "" },
   ],
 
   // ---------- PARADA 4: PISTAS DEL REGALO ----------
