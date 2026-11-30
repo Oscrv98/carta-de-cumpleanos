@@ -42,10 +42,10 @@ const CONTENIDO = {
   tituloGaleria: "Tu galería",
   textoGaleria: "Algunas de mis obras favoritas de la artista",
   galeria: [
-    { archivo: "fotos/arte1.jpg", pie: "Título del dibujo" },
-    { archivo: "fotos/arte2.jpg", pie: "Otro dibujo" },
-    { archivo: "fotos/arte3.jpg", pie: "Mi favorito" },
-    { archivo: "fotos/arte4.jpg", pie: "Este me encanta" },
+    { archivo: "fotos/dibujo-1.jpg", pie: "Nani y Emi" },
+    { archivo: "fotos/dibujo-2.jpg", pie: "Navidad gatuna" },
+    { archivo: "fotos/dibujo-3.jpg", pie: "Sorpresa de Halloween" },
+    { archivo: "fotos/dibujo-4.jpg", pie: "El Ing. Oscar 🦝" },
   ],
 
   // ---------- PARADA 3: NOSOTROS ----------

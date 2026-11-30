@@ -229,7 +229,7 @@ h2 { font-size: 2.3rem; text-align: center; margin: 0 0 8px; line-height: 1.2; }
   border-image: linear-gradient(135deg, #d8b98d, #9c7350 40%, #e3c79e 60%, #8a6142) 1;
   box-shadow: 0 8px 18px rgba(74,44,50,.22), inset 0 0 0 1px rgba(0,0,0,.06);
 }
-.cuadro img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--fondo-2); }
+.cuadro img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--fondo-2); }
 .cuadro span {
   display: inline-block; margin-top: 10px; padding: 3px 10px; background: #fff; border-radius: 2px;
   font-size: .85rem; font-style: italic; color: var(--tinta-suave); box-shadow: 0 1px 3px rgba(0,0,0,.1);
