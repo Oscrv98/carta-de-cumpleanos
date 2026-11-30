@@ -11,7 +11,7 @@ Solo tienes que editar **`contenido.js`**. Desde github.com:
 3. En 1–2 minutos la página se actualiza sola.
 
 ### El recorrido
-1. **Sobre** → 2. **Carta** → 3. **Tu galería** (sus dibujos) → 4. **Nosotros** (pocas fotos) → 5. **Banda sonora** → 6. **Pistas** que desbloquean **el regalo** (la tablet) → 7. **Cupón rasca y gana** → cierre.
+1. **Sobre** (al abrirlo empieza la música de fondo) → 2. **Carta** → 3. **Tu galería** (sus dibujos) → 4. **Nosotros** (pocas fotos) → 5. **Pistas** del regalo, sin decir qué es → 6. **Cupón rasca y gana** → cierre.
 
 ### Dibujos y fotos
 1. Entra a la carpeta `fotos` → **Add file → Upload files** y arrastra sus dibujos y vuestras fotos.
@@ -23,8 +23,8 @@ En `contenido.js`: `pistas` (las que ella voltea), `regalo` (título y texto que
 
 Consejo: antes de subirlas, redúcelas a unos 1600 px de ancho (por ejemplo con https://squoosh.app) para que carguen rápido con datos móviles. Las fotos del iPhone en formato `.HEIC` no se ven en todos los navegadores: conviértelas a `.jpg`.
 
-### Canciones
-En Spotify o YouTube: **Compartir → Copiar enlace** y pégalo en `link`. Sirven canciones, álbumes y playlists de Spotify, y vídeos de YouTube.
+### Música de fondo
+En YouTube abre la canción → **Compartir → Copiar** y pega el link en `musicaFondo.link` dentro de `contenido.js`. Suena al abrir el sobre y se repite sola. Si su móvil bloquea el sonido automático, el botón ♪ de abajo a la derecha se pone a latir para que lo toque.
 
 ### Secciones opcionales
 - Para quitar una sección deja su lista vacía, por ejemplo `fotos: [],`

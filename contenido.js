@@ -17,6 +17,15 @@ const CONTENIDO = {
   // Cuántos años cumple (pon "" si prefieres no mostrarlo)
   edad: "25",
 
+  // ---------- MÚSICA DE FONDO ----------
+  // Pega el link de YouTube de la canción. Empieza a sonar al abrir el sobre
+  // y se repite sola. Ella puede pausarla con el botón ♪ de abajo a la derecha.
+  // (Spotify no deja reproducir canciones de fondo, por eso es YouTube)
+  musicaFondo: {
+    link: "PEGA_AQUI_EL_LINK_DE_YOUTUBE",
+    titulo: "Bendita esposa mía · Los Príncipes",
+  },
+
   // Texto que aparece debajo del sobre antes de abrirlo
   textoSobre: "Un pequeño recorrido hecho para ti",
 
@@ -48,37 +57,22 @@ const CONTENIDO = {
     { archivo: "fotos/ejemplo3.jpg", pie: "Pie de foto" },
   ],
 
-  // ---------- PARADA 4: TU BANDA SONORA ----------
-  // Canciones que le gustan a ella. Pega el link de "Compartir" de Spotify o YouTube.
-  tituloCanciones: "Tu banda sonora",
-  textoCanciones: "Para ponerte de fondo mientras dibujas",
-  canciones: [
-    {
-      titulo: "Canción 1",
-      link: "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
-      dedicatoria: "Porque siempre la cantas.",
-    },
-    {
-      titulo: "Canción 2",
-      link: "https://www.youtube.com/watch?v=450p7goxZqg",
-      dedicatoria: "Para tus tardes de dibujo.",
-    },
-  ],
-
-  // ---------- PARADA 5: PISTAS DEL REGALO ----------
-  // Ella voltea cada pista; al descubrirlas todas se desbloquea el regalo.
+  // ---------- PARADA 4: PISTAS DEL REGALO ----------
+  // Ella voltea cada pista para intentar adivinar su regalo.
+  // ¡Sin decir qué es! El regalo lo abre después de leer la carta.
   pistas: [
-    "Tiene pantalla, pero no es para ver series… bueno, también 😏",
-    "Viene con su propio lápiz",
-    "Es para que tus ideas no quepan solo en papel",
+    "Es para crear cosas increíbles",
+    "Viene con su propio lápiz… pero no es un cuaderno",
+    "Con él tus ideas no se quedarán sin papel",
   ],
 
+  // Lo que aparece al voltear todas las pistas (sin revelar el regalo)
   regalo: {
-    titulo: "¡Tu nueva tablet para dibujar!",
-    texto: "Una Lenovo con lápiz para que lleves tu arte a todas partes. Ya tienes el lienzo: ahora a llenarlo.",
+    titulo: "¿Ya lo adivinaste?",
+    texto: "Tu regalo te está esperando. Puedes ir a abrirlo… pero antes, una última sorpresa 👇",
   },
 
-  // ---------- FINAL: CUPÓN (rasca y gana) ----------
+  // ---------- ÚLTIMA PARADA: CUPÓN (rasca y gana) ----------
   cupon: {
     encabezado: "Cupón regalo",
     valido: "Válido por",
@@ -87,6 +81,6 @@ const CONTENIDO = {
   },
 
   // ---------- CIERRE ----------
-  mensajeFinal: "Que este año esté lleno de colores, ideas y dibujos increíbles. Te quiero.",
+  mensajeFinal: "Que este año esté lleno de colores, ideas y dibujos increíbles. Ahora sí: ve a abrir tu regalo. Te quiero.",
   despedida: "Con todo mi amor,",
 };

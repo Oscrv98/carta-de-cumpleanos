@@ -165,18 +165,6 @@ h2 { font-size: 2.3rem; text-align: center; margin: 0 0 8px; line-height: 1.2; }
 }
 .foto-error { aspect-ratio: 1; display: grid !important; place-items: center; color: var(--tinta-suave); font-size: .9rem; font-style: italic; }
 
-/* ---------- Canciones ---------- */
-#canciones { display: grid; gap: 22px; }
-.cancion {
-  background: var(--papel); border-radius: 10px; padding: 18px 16px; box-shadow: var(--sombra);
-  border-top: 4px solid var(--rosa);
-}
-.cancion h3 { margin: 0 0 4px; font-family: "Dancing Script", cursive; font-size: 1.6rem; color: var(--vino); }
-.cancion p { margin: 0 0 14px; font-style: italic; }
-.cancion iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--fondo-2); }
-.cancion .yt { aspect-ratio: 16 / 9; height: auto; }
-.cancion a.enlace { color: var(--rosa-fuerte); }
-
 /* ---------- Final ---------- */
 #final { text-align: center; }
 .mensaje-final { font-size: 1.45rem; font-style: italic; margin: 0 0 24px; }
@@ -277,40 +265,54 @@ h2 { font-size: 2.3rem; text-align: center; margin: 0 0 8px; line-height: 1.2; }
 #regalo h3 { font-size: 2rem; margin: 10px 0 6px; line-height: 1.2; }
 #regalo p { margin: 0; }
 #regalo.bloqueado > :not(.candado) { filter: blur(9px); opacity: .5; }
-#regalo.bloqueado .trazo { stroke-dashoffset: 1; }
 .candado {
   position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font-size: 3rem;
   transition: opacity .6s, transform .6s;
 }
 #regalo.abierto .candado { opacity: 0; transform: scale(1.6); pointer-events: none; }
 #regalo > * { transition: filter .8s, opacity .8s; }
-.tablet { width: 100%; max-width: 340px; display: block; margin: 0 auto; overflow: visible; }
-.tablet-borde { fill: #2f2b33; }
-.tablet-pantalla { fill: #fffaf5; }
-.tablet-cam { fill: #555; }
-.trazo { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.t1 { stroke: var(--rosa); }
-.t2 { stroke: var(--rosa-fuerte); fill: rgba(232,163,171,0); transition: fill 1s 3.4s; }
-.t3 { stroke: var(--dorado); stroke-width: 3; }
-#regalo.abierto .t1 { animation: trazar 1.6s .6s ease-in-out forwards; }
-#regalo.abierto .t2 { animation: trazar 1.2s 2.2s ease-in-out forwards; fill: rgba(232,163,171,.35); }
-#regalo.abierto .t3 { animation: trazar .6s 3.4s ease-out forwards; }
-@keyframes trazar { to { stroke-dashoffset: 0; } }
-.lapiz { transform-origin: 0 0; transform: translate(262px, 176px) rotate(225deg) translate(-128px, 0); }
-.lapiz-cuerpo { fill: #e9e4ea; stroke: #b9b0bb; stroke-width: 1; }
-.lapiz-punta { fill: #4a2c32; }
-#regalo.abierto .lapiz { animation: mover-lapiz 3.6s .6s ease-in-out forwards; }
-@keyframes mover-lapiz {
-  0%   { transform: translate(60px, 150px) rotate(225deg) translate(-128px, 0); }
-  20%  { transform: translate(140px, 110px) rotate(225deg) translate(-128px, 0); }
-  32%  { transform: translate(210px, 100px) rotate(225deg) translate(-128px, 0); }
-  44%  { transform: translate(255px, 80px) rotate(225deg) translate(-128px, 0); }
-  50%  { transform: translate(150px, 95px) rotate(225deg) translate(-128px, 0); }
-  62%  { transform: translate(124px, 111px) rotate(225deg) translate(-128px, 0); }
-  76%  { transform: translate(150px, 137px) rotate(225deg) translate(-128px, 0); }
-  90%  { transform: translate(176px, 111px) rotate(225deg) translate(-128px, 0); }
-  100% { transform: translate(262px, 176px) rotate(225deg) translate(-128px, 0); }
+.caja { width: 100%; max-width: 230px; display: block; margin: 0 auto; overflow: visible; }
+.caja-cuerpo { fill: var(--rosa-fuerte); }
+.caja-cuerpo.osc { fill: var(--vino); }
+.caja-cinta { fill: #f6d5da; }
+.caja-lazo { fill: #f6d5da; stroke: #e8a3ab; stroke-width: 2; }
+.caja-tapa { transform-box: fill-box; transform-origin: 50% 100%; }
+.destellos { fill: var(--dorado); opacity: 0; transform-box: fill-box; transform-origin: center; }
+#regalo.bloqueado .caja { animation: none; }
+#regalo.abierto .caja { animation: sacudir .9s .4s ease-in-out 2; }
+#regalo.abierto .caja-tapa { animation: saltar-tapa 2.4s 2.2s ease-in-out infinite; }
+#regalo.abierto .destellos { animation: destellar 2.4s 2.2s ease-in-out infinite; }
+@keyframes sacudir {
+  0%, 100% { transform: rotate(0); } 20% { transform: rotate(-6deg); } 40% { transform: rotate(5deg); }
+  60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); }
 }
+@keyframes saltar-tapa { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-14px) rotate(-6deg); } 35% { transform: translateY(-4px) rotate(2deg); } }
+@keyframes destellar { 0%, 60%, 100% { opacity: 0; transform: scale(.6); } 22% { opacity: 1; transform: scale(1.1); } }
+
+/* ---------- Botón de música ---------- */
+#musica-yt { position: fixed; left: -400px; top: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
+#btn-musica {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+  border: 0; border-radius: 999px; padding: 8px 14px 8px 8px; cursor: pointer;
+  background: rgba(255,250,245,.92); box-shadow: var(--sombra); color: var(--vino);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+#btn-musica[hidden] { display: none; }
+#btn-musica .disco {
+  width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: radial-gradient(circle, #f6d5da 0 18%, var(--vino) 20% 100%); color: #fff; font-size: .95rem;
+}
+#btn-musica.sonando .disco { animation: girar 3s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.musica-txt { font-size: .85rem; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; transition: max-width .6s; }
+#btn-musica.sonando .musica-txt, #btn-musica.atencion .musica-txt { max-width: 220px; }
+#btn-musica.compacto:not(.atencion) .musica-txt { max-width: 0; }
+#btn-musica.compacto:not(.atencion) { padding-right: 8px; gap: 0; }
+#btn-musica.atencion { animation: llamar 1.4s ease-in-out infinite; }
+#btn-musica.atencion .musica-txt::before { content: "toca para escuchar · "; }
+@keyframes llamar { 50% { transform: scale(1.07); box-shadow: 0 0 0 6px rgba(232,163,171,.4), var(--sombra); } }
+main { padding-bottom: 110px; }
 
 /* ---------- Cupón ---------- */
 .cupon-envoltura { position: relative; max-width: 420px; margin: 0 auto; }

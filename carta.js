@@ -88,66 +88,79 @@
   if (fotos.length) pintarImagenes(fotos, $("#collage"), "polaroid", true);
   else $("#seccion-fotos").hidden = true;
 
-  /* ---------- Parada 4: canciones ---------- */
-  function embed(link) {
+  /* ---------- Música de fondo (YouTube) ---------- */
+  function idYouTube(link) {
     try {
       const u = new URL(link);
       const host = u.hostname.replace(/^www\.|^m\./, "");
-      if (host === "open.spotify.com") {
-        const [tipo, id] = u.pathname.split("/").filter((p) => p && !p.startsWith("intl-"));
-        if (tipo && id) {
-          const alto = tipo === "track" || tipo === "episode" ? 152 : 352;
-          return { src: `https://open.spotify.com/embed/${tipo}/${id}?utm_source=generator`, alto, clase: "sp" };
-        }
-      }
-      let yt = null;
-      if (host === "youtu.be") yt = u.pathname.slice(1);
-      else if (host === "youtube.com" || host === "music.youtube.com") {
-        yt = u.searchParams.get("v") || (u.pathname.match(/\/(shorts|embed|live)\/([^/?]+)/) || [])[2];
-      }
-      if (yt) return { src: `https://www.youtube-nocookie.com/embed/${yt}`, clase: "yt" };
+      if (host === "youtu.be") return u.pathname.slice(1).split("/")[0];
+      if (host === "youtube.com" || host === "music.youtube.com")
+        return u.searchParams.get("v") || (u.pathname.match(/\/(shorts|embed|live)\/([^/?]+)/) || [])[2] || null;
     } catch (e) { /* link no válido */ }
     return null;
   }
-  const canciones = lista(C.canciones).filter((c) => c.link);
-  if (!canciones.length) $("#seccion-canciones").hidden = true;
-  canciones.forEach((c) => {
-    const tarjeta = crear("article", "cancion revelar");
-    if (c.titulo) tarjeta.appendChild(crear("h3", null, c.titulo));
-    if (c.dedicatoria) tarjeta.appendChild(crear("p", null, c.dedicatoria));
-    const e = embed(c.link);
-    if (e) {
-      const f = crear("iframe", e.clase);
-      f.src = e.src;
-      if (e.alto) f.height = e.alto;
-      f.loading = "lazy";
-      f.title = c.titulo || "Canción";
-      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-      f.allowFullscreen = true;
-      tarjeta.appendChild(f);
-    } else {
-      const a = crear("a", "enlace", "Escuchar la canción ♪");
-      a.href = c.link; a.target = "_blank"; a.rel = "noopener";
-      tarjeta.appendChild(a);
-    }
-    $("#canciones").appendChild(tarjeta);
-  });
+  const M = C.musicaFondo || {};
+  const idMusica = idYouTube(M.link || "");
+  const btnMusica = $("#btn-musica");
+  let reproductor = null, listo = false, quiereSonar = false, sonando = false;
+  function marcarMusica(on) {
+    sonando = on;
+    btnMusica.classList.toggle("sonando", on);
+    btnMusica.classList.remove("atencion");
+    btnMusica.setAttribute("aria-label", on ? "Pausar música" : "Reproducir música");
+  }
+  function sonar() {
+    quiereSonar = true;
+    if (listo) { reproductor.unMute(); reproductor.setVolume(80); reproductor.playVideo(); }
+  }
+  if (idMusica) {
+    $(".musica-txt", btnMusica).textContent = M.titulo || "";
+    window.onYouTubeIframeAPIReady = function () {
+      reproductor = new YT.Player("musica-yt-player", {
+        width: 200, height: 200, videoId: idMusica,
+        host: "https://www.youtube-nocookie.com",
+        playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: idMusica, rel: 0 },
+        events: {
+          onReady: () => { listo = true; if (quiereSonar) sonar(); },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) marcarMusica(true);
+            else if (e.data === YT.PlayerState.PAUSED) marcarMusica(false);
+            else if (e.data === YT.PlayerState.ENDED) { reproductor.seekTo(0); reproductor.playVideo(); }
+          },
+        },
+      });
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+    btnMusica.addEventListener("click", () => {
+      if (!listo) return;
+      if (sonando) { quiereSonar = false; reproductor.pauseVideo(); } else sonar();
+    });
+  }
+  function empezarMusica() {
+    if (!idMusica) return;
+    btnMusica.hidden = false;
+    sonar();
+    setTimeout(() => btnMusica.classList.add("compacto"), 6000);
+    // Si el navegador bloquea el sonido automático, el botón invita a tocarlo
+    setTimeout(() => { if (!sonando) btnMusica.classList.add("atencion"); }, 3000);
+  }
 
-  /* ---------- Parada 5: pistas y regalo ---------- */
+  /* ---------- Parada 4: pistas y regalo ---------- */
   const regalo = $("#regalo");
   const R = C.regalo || {};
   $("#regalo-titulo").textContent = R.titulo || "";
   $("#regalo-texto").textContent = R.texto || "";
-  regalo.querySelectorAll(".trazo").forEach((p) => p.setAttribute("pathLength", "1"));
   let desbloqueado = false;
   function desbloquear() {
     if (desbloqueado) return;
     desbloqueado = true;
-    $("#sub-pistas").textContent = "¡lo descubriste!";
+    $("#sub-pistas").textContent = "¿tienes alguna idea? 😏";
     regalo.classList.remove("bloqueado");
     regalo.classList.add("abierto");
     setTimeout(() => { regalo.scrollIntoView({ behavior: reducirMovimiento ? "auto" : "smooth", block: "center" }); }, 350);
-    setTimeout(() => lluvia(30, ["🎨", "✏️", "✨", "🖌️", "💖"]), 900);
+    setTimeout(() => lluvia(30, ["🎁", "✨", "💖", "🎀", "🌸"]), 900);
   }
   const pistas = lista(C.pistas);
   const girar = new Set();
@@ -226,7 +239,7 @@
     lienzo.classList.add("fuera");
     envoltura.classList.add("revelado");
     $("#btn-revelar").hidden = true;
-    lluvia(45, ["🎉", "✨", "🎨", "💖", "✏️"]);
+    lluvia(45, ["🎉", "✨", "🎨", "💖", "🖌️"]);
   }
   lienzo.addEventListener("pointerdown", (e) => { if (rascado) return; lienzo.setPointerCapture(e.pointerId); ultimo = null; rascar(pos(e)); });
   lienzo.addEventListener("pointermove", (e) => { if (!rascado && lienzo.hasPointerCapture(e.pointerId)) rascar(pos(e)); });
@@ -284,6 +297,7 @@
     if (abierto) return;
     abierto = true;
     sobre.classList.add("abierto");
+    empezarMusica();
     setTimeout(() => {
       document.body.classList.remove("cerrado");
       window.scrollTo(0, 0);
